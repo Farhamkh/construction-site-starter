@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ConstructionCo — Quality You Can Build On</title>
-  <meta name="description" content="Small, high-standard construction company delivering quality craftsmanship."/>
+  <meta name="description" content="Small, high-standard construction company delivering quality craftsmanship." />
   <link rel="icon" href="assets/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
+
 <body class="bg-gray-50 text-gray-800 font-sans">
 
   <!-- Top bar -->
@@ -38,7 +41,8 @@
       <div class="text-center max-w-3xl">
         <h1 id="tagline" class="text-white text-4xl md:text-6xl font-bold">Quality You Can Build On</h1>
         <p class="text-white/90 mt-4 text-lg">Owner-operated. High standards. Solid results.</p>
-        <a href="#contact" class="inline-block mt-8 bg-yellow-700 hover:bg-yellow-800 text-white px-6 py-3 rounded">Request a Quote</a>
+        <a href="#contact"
+          class="inline-block mt-8 bg-yellow-700 hover:bg-yellow-800 text-white px-6 py-3 rounded">Request a Quote</a>
       </div>
     </div>
   </header>
@@ -48,7 +52,8 @@
     <div>
       <h2 class="text-3xl font-bold mb-4">About Us</h2>
       <p class="leading-relaxed">
-        <span id="name-inline">ConstructionCo</span> is a small, locally trusted contractor committed to meticulous craftsmanship
+        <span id="name-inline">ConstructionCo</span> is a small, locally trusted contractor committed to meticulous
+        craftsmanship
         and transparent communication. From foundations to finishes, we deliver durable work without shortcuts.
       </p>
       <ul class="mt-6 space-y-2 list-disc list-inside">
@@ -110,7 +115,8 @@
       <input name="name" type="text" placeholder="Name" class="w-full p-3 border rounded" required />
       <input name="email" type="email" placeholder="Email" class="w-full p-3 border rounded" required />
       <input name="phone" type="text" placeholder="Phone (optional)" class="w-full p-3 border rounded" />
-      <textarea name="details" placeholder="Project details" rows="5" class="w-full p-3 border rounded" required></textarea>
+      <textarea name="details" placeholder="Project details" rows="5" class="w-full p-3 border rounded"
+        required></textarea>
 
       <!-- Anti-spam honeypot -->
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
@@ -121,7 +127,8 @@
 
     <!-- Fallback: mailto link (kept as a backup option) -->
     <p class="text-center mt-4 text-sm">
-      Having trouble? <a class="underline" id="mailto-link" href="mailto:info@example.com?subject=Quote%20Request&body=Name:%0APhone:%0AProject:%0A">Email us directly</a>.
+      Having trouble? <a class="underline" id="mailto-link"
+        href="mailto:info@example.com?subject=Quote%20Request&body=Name:%0APhone:%0AProject:%0A">Email us directly</a>.
     </p>
 
     <!-- Netlify Forms version (commented out; switch when deploying on Netlify)
@@ -146,25 +153,43 @@
   </footer>
 
   <script>
-    // Load config for quick rebranding (optional enhancement for static sites)
-    fetch('site.config.json')
-      .then(r => r.json())
-      .then(cfg => {
-        const year = cfg.year === 'auto' ? new Date().getFullYear() : cfg.year;
-        document.getElementById('year').textContent = year;
-        document.getElementById('brand').textContent = cfg.companyName;
-        document.getElementById('name-inline').textContent = cfg.companyName;
-        document.getElementById('name-footer').textContent = cfg.companyName;
-        document.getElementById('tagline').textContent = cfg.tagline;
-        document.getElementById('service-area').textContent = cfg.serviceArea;
-        document.getElementById('top-phone').textContent = 'Call: ' + cfg.phone;
-        document.getElementById('top-email').textContent = cfg.email;
-        document.getElementById('top-email').href = 'mailto:' + cfg.email;
-        document.getElementById('mailto-link').href = 'mailto:' + cfg.email + '?subject=Quote%20Request&body=Name:%0APhone:%0AProject:%0A';
-        document.getElementById('license-line').textContent = cfg.licenseLine;
-        document.title = cfg.companyName + ' — ' + cfg.tagline;
-      })
-      .catch(() => {});
+    let DEMO = true;
+
+    fetch('site.config.json').then(r => r.json()).then(cfg => {
+      const year = cfg.year === 'auto' ? new Date().getFullYear() : cfg.year;
+      document.getElementById('year').textContent = year;
+      document.getElementById('brand').textContent = cfg.companyName;
+      document.getElementById('name-inline').textContent = cfg.companyName;
+      document.getElementById('name-footer').textContent = cfg.companyName;
+      document.getElementById('tagline').textContent = cfg.tagline;
+      document.getElementById('service-area').textContent = cfg.serviceArea;
+      document.getElementById('top-phone').textContent = 'Call: ' + cfg.phone;
+      document.getElementById('top-email').textContent = cfg.email;
+      document.getElementById('top-email').href = 'mailto:' + cfg.email;
+      document.getElementById('mailto-link').href =
+        'mailto:' + cfg.email + '?subject=Quote%20Request&body=Name:%0APhone:%0AProject:%0A';
+      document.getElementById('license-line').textContent = cfg.licenseLine;
+
+      // NEW: demo toggle
+      DEMO = !!cfg.demoMode;
+
+      document.title = cfg.companyName + ' — ' + cfg.tagline;
+
+      const form = document.querySelector('#contact form');
+      if (DEMO && form) {
+        form.action = '#'; // <— prevent any network post if JS fails or is off
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          console.log('[Demo only] Captured form data:', data);
+          alert('Thanks! (Demo mode) Your message was not sent.');
+          form.reset();
+        });
+      }
+
+    }).catch(() => { });
   </script>
+
 </body>
+
 </html>
